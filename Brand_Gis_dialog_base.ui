@@ -361,7 +361,7 @@
        </sizepolicy>
       </property>
       <property name="text">
-       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;HändelseID / SOS Ärendenummer &lt;span style=&quot; font-weight:600;&quot;&gt;Bör anges innan redigering påbörjas!&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+       <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Händelse-ID / SOS Ärendenummer &lt;span style=&quot; font-weight:600;&quot;&gt;Bör anges innan redigering påbörjas!&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
       </property>
       <property name="alignment">
        <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>

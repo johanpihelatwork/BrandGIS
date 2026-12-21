@@ -71,7 +71,7 @@ class dialogSmhi:
         Gets valid times for forcasts
         '''
         
-        urlApi = f'api/category/pmp3g/version/2/validtime.json'
+        urlApi = f'api/category/snow1g/version/1/times.json'
         urlSmhi = 'https://opendata-download-metfcst.smhi.se/'
 
         response = None
@@ -86,7 +86,7 @@ class dialogSmhi:
             body = response.read()
             forcast = json.loads(body)
             
-            for x in forcast['validTime']:
+            for x in forcast['time']:
                 y = datetime.strptime(x,'%Y-%m-%dT%H:%M:%SZ')
                 timeDict[y.strftime('%Y-%m-%d %H:%M')] = x
 
@@ -104,7 +104,7 @@ class dialogSmhi:
         '''
         lonLatList= dialogSmhi.lonLat(longitude, latitude)
         
-        urlApi = f'api/category/pmp3g/version/2/geotype/point/lon/{lonLatList[0]}/lat/{lonLatList[1]}/data.json'
+        urlApi = f'api/category/snow1g/version/1/geotype/point/lon/{lonLatList[0]}/lat/{lonLatList[1]}/data.json'
         urlSmhi = 'https://opendata-download-metfcst.smhi.se/'
 
         response = None
@@ -129,13 +129,13 @@ class dialogSmhi:
 
                     for para in x['parameters']:
                         # print(para)
-                        if para['name'] == 'wd':
+                        if para['name'] == 'wind_from_direction':
                             wheaterDict[para['name']] = str(round(para['values'][0]))
                             wheaterDict['vindriktning'] = dialogSmhi.getDirectionShortname(para['values'][0])
-                        elif para['name'] == 'ws':
+                        elif para['name'] == 'wind_speed':
                             wheaterDict[para['name']] = str(round(para['values'][0]))
                             vind = str(round(para['values'][0]))
-                        elif para['name'] == 'gust':
+                        elif para['name'] == 'wind_speed_of_gust':
                             wheaterDict[para['name']] = str(round(para['values'][0]))
                             by = str(round(para['values'][0]))
 

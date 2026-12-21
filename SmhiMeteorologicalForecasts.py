@@ -86,7 +86,7 @@ class smhiForcast(QgsMapTool):
         Output: Response from Smhi API, Meteorological Forecasts
         '''
         
-        urlApi = f'api/category/pmp3g/version/2/validtime.json'
+        urlApi = f'api/category/snow1g/version/1/times.json'
         urlSmhi = 'https://opendata-download-metfcst.smhi.se/'
 
         response = None
@@ -116,7 +116,7 @@ class smhiForcast(QgsMapTool):
         Output: Response from Smhi API, Meteorological Forecasts
         '''
         
-        urlApi = f'api/category/pmp3g/version/2/geotype/point/lon/{longitude}/lat/{latitude}/data.json'
+        urlApi = f'api/category/snow1g/version/1/geotype/point/lon/{longitude}/lat/{latitude}/data.json'
         urlSmhi = 'https://opendata-download-metfcst.smhi.se/'
 
         response = None
@@ -142,22 +142,22 @@ class smhiForcast(QgsMapTool):
                     wheaterDict['validTime'] = y.strftime('%Y-%m-%d %H:%M')
 
                     for para in x['parameters']:
-                        if para['name'] == 'wd':
+                        if para['name'] == 'wind_from_direction':
                             wheaterDict[para['name']] = str(round(para['values'][0]))
                             wheaterDict['vindriktning'] = self.getDirectionShortname(para['values'][0])
-                        elif para['name'] == 'ws':
+                        elif para['name'] == 'wind_speed':
                             wheaterDict[para['name']] = str(round(para['values'][0]))
                             vind = str(round(para['values'][0]))
-                        elif para['name'] == 'gust':
+                        elif para['name'] == 'wind_speed_of_gust':
                             wheaterDict[para['name']] = str(round(para['values'][0]))
                             by = str(round(para['values'][0]))
-                        elif para['name'] == 't':
+                        elif para['name'] == 'air_temperature':
                             wheaterDict['lufttemperatur'] = str(round(para['values'][0]))+' C'
-                        elif para['name'] == 'r':
+                        elif para['name'] == 'relative_humidity':
                             wheaterDict['relativ luftfuktighet'] = str(round(para['values'][0]))+' %'
-                        elif para['name'] == 'msl':
+                        elif para['name'] == 'air_pressure_at_mean_sea_level':
                             wheaterDict['lufttryck'] = str(round(para['values'][0]))+' hPa'
-                        elif para['name'] == 'pmean':
+                        elif para['name'] == 'percipitation_amount_mean':
                             wheaterDict['genomsnittlig nederbörd'] = str(round(para['values'][0]))+' mm/h'
  
 
@@ -218,9 +218,9 @@ class smhiForcast(QgsMapTool):
                                         QgsField('validTime', QVariant.String), 
                                         QgsField('vindriktning', QVariant.String),
                                         QgsField('vindtext',  QVariant.String),
-                                        QgsField('wd',  QVariant.String),
-                                        QgsField('ws',  QVariant.String),
-                                        QgsField('gust',  QVariant.String),
+                                        QgsField('wind_from_direction',  QVariant.String),
+                                        QgsField('wind_speed',  QVariant.String),
+                                        QgsField('wind_speed_of_gust',  QVariant.String),
                                         QgsField('lufttemperatur',  QVariant.String),
                                         QgsField('relativ luftfuktighet',  QVariant.String),
                                         QgsField('lufttryck',  QVariant.String),
@@ -250,9 +250,9 @@ class smhiForcast(QgsMapTool):
                                             w['validTime'],
                                             w['vindriktning'],
                                             w['vindtext'],
-                                            w['wd'],
-                                            w['ws'],
-                                            w['gust'],
+                                            w['wind_from_direction'],
+                                            w['wind_speed'],
+                                            w['wind_speed_of_gust'],
                                             w['lufttemperatur'],
                                             w['relativ luftfuktighet'],
                                             w['lufttryck'],
