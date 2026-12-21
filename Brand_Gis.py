@@ -27,9 +27,9 @@ except:
     pass
 from .BrandGisSmhiFunctions import unloadBrandGisSmhiFunctions, initBrandGisSmhiFunctions
 from fileinput import filename
-from PyQt5.QtCore import QSettings, QTranslator, QCoreApplication, QObject, Qt, QVariant
-from PyQt5.QtGui import QIcon
-from PyQt5.QtWidgets import QAction, QFileDialog
+from PyQt6.QtCore import QSettings, QTranslator, QCoreApplication, QObject, Qt, QVariant
+from PyQt6.QtGui import QAction, QIcon
+from PyQt6.QtWidgets import QFileDialog
 from qgis.core import QgsProject, QgsExpressionContextUtils, QgsApplication, QgsLayoutExporter, QgsLayoutItemMap, Qgis, QgsMapLayer, edit, QgsVectorLayerTemporalProperties, QgsGeometry, QgsVectorLayer, QgsFeature, QgsProject, QgsField, QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsFeatureRequest
 from qgis.utils import iface
 from qgis import utils
@@ -905,7 +905,7 @@ class BrandGis:
          # Fetch the currently loaded layers
         
         # Clear the contents of the comboBox from previous runs
-        self.dlg1.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint)
+        self.dlg1.setWindowFlags(QtCore.Qt.WindowType.WindowStaysOnTopHint)
         self.dlg1.comboBoxLayouts.clear()
         
         # '''Kan användas för att komma ihåg tidigare sparat vind info'''
@@ -937,7 +937,7 @@ class BrandGis:
 
     def run3(self):
         self.dlg2 = BrandGisImportDialog()
-        self.dlg2.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint)
+        self.dlg2.setWindowFlags(QtCore.Qt.WindowType.WindowStaysOnTopHint)
         self.dlg2.pushButtonSourceFile.clicked.connect(self.text_pushButtonSourceFile)
         self.dlg2.pushButtonImportFile.clicked.connect(self.text_pushButtonImportFile)
         self.dlg2.pushButtonBackupFolder.clicked.connect(self.text_pushButtonBackupFile)
@@ -962,7 +962,7 @@ class BrandGis:
         if self.first_start == True:
             self.first_start = False
             self.dlg = BrandGisDialog()
-            self.dlg.setWindowFlags(QtCore.Qt.WindowStaysOnTopHint)
+            self.dlg.setWindowFlags(QtCore.Qt.WindowType.WindowStaysOnTopHint)
             # self.getProjectVars() 
             self.open_pushButton_toolbar()
             self.dlg.pushButtonLogo.clicked.connect(self.select_output_logo)
@@ -989,7 +989,7 @@ class BrandGis:
         # show the dialog
         self.dlg.show()
         # Run the dialog event loop
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
 
         if result:

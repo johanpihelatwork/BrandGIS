@@ -1,4 +1,4 @@
-from PyQt5.QtCore import QSettings, QVariant
+from PyQt6.QtCore import QSettings, QVariant
 from qgis.core import QgsApplication
 
 def pluginSvgPath():
