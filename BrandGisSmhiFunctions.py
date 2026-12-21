@@ -112,7 +112,7 @@ def getSmhiWeather(lonLatList):
     Output: Response from Smhi API, Meteorological Forecasts
     '''
     
-    urlApi = f'api/category/pmp3g/version/2/geotype/point/lon/{lonLatList[0]}/lat/{lonLatList[1]}/data.json'
+    urlApi = f'api/category/snow1g/version/1/geotype/point/lon/{lonLatList[0]}/lat/{lonLatList[1]}/data.json'
     urlSmhi = 'https://opendata-download-metfcst.smhi.se/'
 
     response = None

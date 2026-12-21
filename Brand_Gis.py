@@ -577,19 +577,21 @@ class BrandGis:
         b_logg_time = now.strftime('%H:%M')
 
         b_project_path = QgsProject.instance().homePath()
-        b_logg_filename = '/krisgis_1_resurser/resurser_qgis/automatlogg_pdf/projektdata_loggbook.csv'
-        b_logg_filePath = Path(b_project_path+b_logg_filename)
+        b_logg_filename = 'brandgis_1_resurser/resurser_qgis/automatlogg_pdf/projektdata_loggbook.csv'
+        b_logg_filePath = Path(b_project_path) / b_logg_filename
+        b_logg_filePath2 = str(b_logg_filePath)
+        #b_logg_filePath = b_logg_filePath.replace(os.sep, '/')
         b_logg_filePathString = str(b_logg_filePath)
 
         
         if b_logg_filePath.is_file():
 
-            b_loggFile = open(b_logg_filePath,'a+', encoding='UTF-16 LE')
+            b_loggFile = open(b_logg_filePath2,'a+', encoding='UTF-16 LE')
             b_loggFile.write(file_pdf_layoutName+'_'+layout_pdf+';'+b_logg_user+';'+'Ange beställare'+';'+file_pdf+';'+b_logg_date+';'+b_logg_time+'\n')      
             
         else:
 
-            b_loggFile = open(b_logg_filePath,'a+', encoding='UTF-16 LE')
+            b_loggFile = open(b_logg_filePath2,'a+', encoding='UTF-16 LE')
             b_loggFile.write('Produkt'+';'+'Utförare'+';'+'Beställare'+';'+'Länk till PDF'+';'+'Datum'+';'+'Tid'+';'+'\n')
             b_loggFile.write(file_pdf_layoutName+'_'+layout_pdf+';'+b_logg_user+';'+'Ange beställare'+';'+file_pdf+';'+b_logg_date+';'+b_logg_time+'\n')  
 
@@ -871,10 +873,11 @@ class BrandGis:
         
         t = self.dlg1.comboBoxSmhiDateTime.currentText()
         v = dialogSmhi.getSmhiWeather(lon,lat,dialogSmhi.timeToSmhiTime(t))
-        self.dlg1.comboBoxwindDir.addItem(v['vindriktning'])
-        self.dlg1.comboBoxwindDir.setCurrentText(v['vindriktning'])
-        self.dlg1.lineEdit_layout_vind.setValue(int(v['ws']))
-        # print(v, lat, lon)
+        #print(v, lat, lon)
+        #self.dlg1.comboBoxwindDir.addItem(v['vindriktning'])
+        #self.dlg1.comboBoxwindDir.setCurrentText(v['vindriktning'])
+        #self.dlg1.lineEdit_layout_vind.setValue(int(v['ws']))
+        
         
 
     def run2(self):
